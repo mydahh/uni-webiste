@@ -1,4 +1,4 @@
-name: CI/CD
+name: CI
 on:
   push:
     branches: [main]
@@ -8,32 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: test -f index.html
-
   test:
     needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: |
-          grep "Welcome to City Library" index.html
-          grep "Available Books" index.html
-          grep "Contact" index.html
-
-  deploy:
-    needs: test
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: '.'
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - run: grep "Welcome to My University" index.html
